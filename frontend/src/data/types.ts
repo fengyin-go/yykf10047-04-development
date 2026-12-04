@@ -14,6 +14,8 @@ export type ModuleMeta = {
   entity: string
   desc: string
   fields: string[]
+  /** 由系统回写的字段：列表展示，但不出现在登记表单 */
+  readonlyFields?: string[]
   statuses: string[]
   actions: string[]
   actionTargets: Record<string, string>
@@ -31,6 +33,7 @@ export type PageResult = {
 export type ActionResult = {
   ok: boolean
   message: string
+  entry?: EntryRow
 }
 
 export type OverviewResult = {
